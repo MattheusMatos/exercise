@@ -514,6 +514,10 @@ function abrirPerfil(aba) {
             },
           }, 'Cancelar'))
         : null,
+      cartaoAcademia(() => {
+        fechar();
+        abrirAcademia();
+      }),
       cartaoMeuTreino(() => {
         fechar();
         abrirMontador();

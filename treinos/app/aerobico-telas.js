@@ -121,7 +121,8 @@ function abrirAerobico() {
           }, 'Abrir cronômetro'),
           campoJaFiz(m)) : null);
     };
-    const doGrupo = (g) => window.Aerobico.MODALIDADES.filter((m) => window.Aerobico.grupoDe(m) === g).map(opcao);
+    const temAparelho = (m) => !aparelhosDisponiveis() || !window.Academia.AEROBICO[m.id] || aparelhosDisponiveis().has(window.Academia.AEROBICO[m.id]);
+    const doGrupo = (g) => window.Aerobico.MODALIDADES.filter((m) => window.Aerobico.grupoDe(m) === g && temAparelho(m)).map(opcao);
     const lista = [
       h('p', { class: 'rotulo aerobico-grupo' }, 'Aparelhos da academia'), doGrupo('aparelho'),
       h('p', { class: 'rotulo aerobico-grupo' }, 'Esportes'), doGrupo('esporte'),

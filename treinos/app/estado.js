@@ -125,6 +125,8 @@ function estadoValido(bruto) {
   }
   limpo.ultimoBackup = ehDia(e.ultimoBackup) ? e.ultimoBackup : null;
   limpo.backupAdiado = ehDia(e.backupAdiado) ? e.backupAdiado : null;
+  // Aparelhos da academia (academia.js): null = todos.
+  limpo.academia = Array.isArray(e.academia) ? [...new Set(e.academia.filter((a) => window.Academia.IDS.has(a)))] : null;
   limpo.horaDoTreino = typeof e.horaDoTreino === 'string' && /^\d{2}:\d{2}$/.test(e.horaDoTreino) ? e.horaDoTreino : null;
   limpo.semanaLeve = ehSemana(e.semanaLeve) ? e.semanaLeve : null;
   limpo.semanaLeveRecusada = ehSemana(e.semanaLeveRecusada) ? e.semanaLeveRecusada : null;

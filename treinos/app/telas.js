@@ -260,8 +260,8 @@ function heroTreino(i) {
       h('button', { class: 'ex-texto', onclick: () => abrirExercicio(i, slot) },
         h('span', { class: 'ex-nome' }, ex.nome),
         h('span', { class: 'ex-meta' }, ex.trocado && ex.semelhanca !== null
-          ? `${ex.series} × ${ex.reps} · trocado, ${ex.semelhanca}% semelhante`
-          : `${ex.series} × ${ex.reps}${ex.trocado ? ' · trocado' : ''}`,
+          ? `${ex.series} × ${ex.reps} · ${ex.porAcademia ? 'trocado pela sua academia' : 'trocado'}, ${ex.semelhanca}% semelhante`
+          : `${ex.series} × ${ex.reps}${ex.trocado ? ' · trocado' : ''}${ex.faltaAparelho ? ' · falta aparelho na sua academia' : ''}`,
         ex.tecnica && TECNICAS[ex.tecnica.tipo] ? h('span', { class: 'tag-tecnica' }, `${TECNICAS[ex.tecnica.tipo].nome.replace(' na última série', '')}${ex.tecnica.grupo ? ` ${ex.tecnica.grupo}` : ''}`) : null)),
       programa.mobilidade ? null : seloDoPlano(ex),
       biblioteca && !programa.mobilidade
@@ -317,7 +317,8 @@ function heroTreino(i) {
     h('p', { class: 'dica-semana' }, 'Toque num exercício para ver como fazer e o vídeo dele.'),
     programa.mobilidade ? null : resumoDoPlano(i),
     exercicios,
-    biblioteca ? h('button', { class: 'botao secundario', icone: 'mais', onclick: () => abrirAdicionar(i, false) }, 'Adicionar exercício') : null);
+    biblioteca ? h('button', { class: 'botao secundario', icone: 'mais', onclick: () => abrirAdicionar(i, false) }, 'Adicionar exercício') : null,
+    programa.mobilidade ? null : h('button', { class: 'link link-academia', onclick: abrirAcademia }, estado.academia ? 'Minha academia: editar aparelhos' : 'Falta algum aparelho na sua academia?'));
 }
 
 // Prévia de um exercício antes de começar: fotos em movimento, séries, técnica, motivo e o trecho do vídeo.

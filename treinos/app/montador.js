@@ -201,7 +201,7 @@ function abrirMontador() {
     const termo = semAcento(busca.trim());
     const grupo = filtro && A.GRUPOS.find((g) => g.id === filtro);
     const achados = biblioteca.itens
-      .filter((e) => (!termo || e.busca.includes(termo)) && (!grupo || e.musculos.some((m) => grupo.musculos.includes(m))))
+      .filter((e) => (!termo || e.busca.includes(termo)) && (!grupo || e.musculos.some((m) => grupo.musculos.includes(m))) && daParaFazer(e))
       .sort((a, b) => (preferidos.has(b.id) ? 1 : 0) - (preferidos.has(a.id) ? 1 : 0) || (a.incomum ? 1 : 0) - (b.incomum ? 1 : 0))
       .slice(0, LIMITE_LISTA);
     const campo = h('input', {
@@ -236,7 +236,7 @@ function abrirMontador() {
   function telaEditor() {
     const t = rascunho.treinos[atual];
     const r = A.avaliar(doRascunho(), rascunho.dias);
-    const sug = A.sugestoes(doRascunho()[atual], t.foco.length ? t.foco : A.GRUPOS.map((g) => g.id), r, biblioteca.itens, preferidos, 4);
+    const sug = A.sugestoes(doRascunho()[atual], t.foco.length ? t.foco : A.GRUPOS.map((g) => g.id), r, biblioteca.itens.filter(daParaFazer), preferidos, 4);
     const livre = rascunho.divisao === 'livre';
     return [
       h('div', { class: 'meu-topo' },

@@ -1458,3 +1458,20 @@ svg { width: 22px; height: 22px; flex: none; }
 .backup-cartao p { margin: 0; font-size: 15px; line-height: 1.4; }
 .backup-cartao > div { display: flex; align-items: center; gap: 16px; }
 .backup-cartao .botao { min-height: 42px; }
+
+/* Minha academia */
+.academia-folha { overflow-y: auto; }
+.perfis-academia { display: flex; flex-wrap: wrap; gap: 8px; }
+.perfis-academia .botao { min-height: 40px; padding: 0 12px; font-size: 14px; }
+.grupo-aparelhos { margin: 0; padding: 10px 12px; border: 1px solid var(--linha); border-radius: 14px; display: grid; gap: 2px; }
+.grupo-aparelhos legend { padding: 0 6px; color: var(--laranja); font: 800 15px/1 var(--fonte-titulo); text-transform: uppercase; letter-spacing: 0.05em; }
+.aparelho { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 15px; cursor: pointer; }
+.aparelho input { width: 20px; height: 20px; accent-color: var(--laranja); flex: none; }
+.academia-cartao { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--linha); border-radius: 16px; background: var(--fundo); }
+.academia-cartao > div { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.academia-cartao strong { font: 800 21px/1.05 var(--fonte-titulo); }
+.academia-cartao span { color: var(--apagado); font-size: 13px; line-height: 1.35; }
+.academia-cartao .botao { flex: none; align-self: center; min-height: 44px; padding: 0 16px; }
+.link-academia { align-self: center; font-size: 14px; }
+.filtro-academia { display: flex; align-items: center; gap: 8px; color: var(--texto); font-size: 14px; }
+.filtro-academia input { width: 18px; height: 18px; accent-color: var(--laranja); }

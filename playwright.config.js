@@ -20,6 +20,8 @@ module.exports = defineConfig({
     serviceWorkers: 'block',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
+    // Para rodar com um Chromium já instalado em outro lugar (outra versão do Playwright na máquina).
+    launchOptions: process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {},
   },
   webServer: {
     command: `python3 -m http.server ${PORTA}`,

@@ -11,9 +11,11 @@ function originalDoLugar(treinoIdx, slot) {
 function exercicio(treinoIdx, slot) {
   const treino = programa.treinos[treinoIdx];
   const base = treino.exercicios[slot];
-  const id = estado.trocas[treino.id] && estado.trocas[treino.id][slot];
+  // A troca feita pela pessoa vale primeiro; sem ela, a da academia (aparelho que falta).
+  const manual = estado.trocas[treino.id] && estado.trocas[treino.id][slot];
+  const id = manual || (biblioteca ? trocaDaAcademia(treinoIdx, slot) : null);
   const item = id && biblioteca ? biblioteca.porId.get(id) : null;
-  if (!item) return { ...base, trocado: false, k: base.k ?? null, semelhanca: null };
+  if (!item) return { ...base, trocado: false, k: base.k ?? null, semelhanca: null, faltaAparelho: biblioteca ? faltaSemSubstituto(treinoIdx, slot) : false };
   const original = originalDoLugar(treinoIdx, slot);
   return {
     ...base,
@@ -25,6 +27,7 @@ function exercicio(treinoIdx, slot) {
     porque: null, // o motivo do programa vale para o exercício original, não para o trocado
     evidencia: null,
     trocado: true,
+    porAcademia: !manual,
     k: item.k,
     semelhanca: original && window.Semelhanca ? window.Semelhanca.comparar(original, item).porcentagem : null,
   };
@@ -235,7 +238,7 @@ function idsNoTreino(treinoIdx) {
 
 function recomendados(treinoIdx) {
   const presentes = idsNoTreino(treinoIdx);
-  return (programa.treinos[treinoIdx].extras || []).filter((x) => biblioteca.porId.has(x.imagem) && !presentes.has(x.imagem));
+  return (programa.treinos[treinoIdx].extras || []).filter((x) => biblioteca.porId.has(x.imagem) && !presentes.has(x.imagem) && daParaFazer(biblioteca.porId.get(x.imagem)));
 }
 
 const prescricaoPadrao = (item) => (item.mecanica === 'composto'
@@ -416,6 +419,15 @@ function renderBiblioteca() {
     busca,
     chips,
     equipamento,
+    estado.academia ? h('label', { class: 'filtro-academia' },
+      h('input', {
+        type: 'checkbox', checked: !bib.todaAcademia,
+        onchange: (e) => {
+          bib.todaAcademia = !e.target.checked;
+          bib.limite = LIMITE_LISTA;
+          atualizarResultados();
+        },
+      }), ' Só o que dá para fazer na minha academia') : null,
     h('p', { class: 'contagem' }),
     h('ul', { class: 'resultados' }),
     h('button', {
@@ -459,6 +471,7 @@ function atualizarResultados() {
     e.id !== idOriginal &&
     (bib.musculo === 'todos' || e.musculos.some((m) => grupoMuscular(m) === bib.musculo)) &&
     (bib.equipamento === 'todos' || e.equipamento === bib.equipamento) &&
+    (!estado.academia || bib.todaAcademia || daParaFazer(e)) &&
     termos.every((t) => e.busca.includes(t)));
   const atual = bib.trocando ? exercicio(bib.treinoIdx, bib.slot).imagem : null;
   const ul = camada.querySelector('.resultados');

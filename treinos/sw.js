@@ -1,6 +1,6 @@
 // Guarda o app no celular para abrir rápido e funcionar sem internet na academia.
 // Ao mudar fotos ou a biblioteca, troque VERSAO para o celular baixar tudo de novo.
-const VERSAO = 'treino-ppl-v29';
+const VERSAO = 'treino-ppl-v30';
 const PROGRAMAS = [
   'programa_ppl.json',
   'programa_feminino.json',
@@ -35,6 +35,7 @@ const ESSENCIAIS = [
   'app/aerobico-telas.js',
   'app/sessao.js',
   'app/descanso.js',
+  'app/academia-telas.js',
   'app/series.js',
   'app/backup.js',
   'app/personalizar.js',
@@ -48,6 +49,7 @@ const ESSENCIAIS = [
   'avaliacao.js',
   'feriados.js',
   'progressao.js',
+  'academia.js',
   ...PROGRAMAS,
   'biblioteca/exercicios.json',
   'metodos/mentzer-classico.svg',

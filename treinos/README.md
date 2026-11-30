@@ -172,6 +172,16 @@ Como as retrospectivas de música: nos 7 primeiros dias de cada mês, a tela ini
 
 Para isso, o app guarda o histórico de cargas (uma por exercício por dia, a partir das anotadas no treino) e do peso do corpo (campo **Seu peso** na aba Personagem, que também vale para as calorias).
 
+### Minha academia
+
+Na aba Treino do perfil (ou no link abaixo da lista do treino), a pessoa marca os aparelhos que tem: pesos livres e bancos, máquinas e polias, máquinas de pernas, aeróbico e outros, com atalhos (academia completa, academia pequena, em casa com halteres, só o peso do corpo).
+
+- [`academia.js`](academia.js) diz de quais aparelhos cada exercício da biblioteca precisa. A biblioteca só traz "máquina" ou "cabo", então o aparelho exato sai do nome do exercício (leg press, extensora, flexora sentada, puxador, smith…) e o banco ou o rack, quando o exercício pede.
+- No treino, um exercício que precisa de aparelho que falta é trocado sozinho pelo mais parecido que dá para fazer (`semelhanca.js`), se a semelhança for de 55% ou mais; abaixo disso, fica o original com o aviso "falta aparelho na sua academia". A lista mostra "trocado pela sua academia", e as trocas que a pessoa fez valem primeiro.
+- A biblioteca, os exercícios recomendados, o montador e a lista de aeróbicos mostram só o que dá para fazer (na biblioteca dá para desligar o filtro).
+
+Sem nada marcado, vale tudo, como antes.
+
 ### Registro por série, sugestão de carga e evolução
 
 No cartão, ao lado da carga, há o campo de **repetições**. Tocar no cronômetro de uma série guarda a carga × repetições dela (desmarcar apaga), e a linha **Hoje: 60×10 · 60×9** mostra o que já foi feito.
@@ -267,6 +277,7 @@ O app não tem build: são arquivos estáticos. O código fica em [`app/`](app/)
 | `aerobico-telas.js` | Aeróbico e o cronômetro em tela cheia |
 | `sessao.js` | Ações durante o treino: séries, Feito/Depois, desfazer, arrastar |
 | `descanso.js` | Descanso, som, vibração, tela ligada e vídeo |
+| `academia-telas.js` | Minha academia: marcar os aparelhos e as trocas automáticas |
 | `series.js` | Registro por série no cartão, plano do dia, semana leve e evolução |
 | `backup.js` | Backup (exportar e importar) e a medição de uso |
 | `montador.js` | Meu treino: o montador, as sugestões e o programa montado |
