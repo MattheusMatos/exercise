@@ -5,6 +5,9 @@
 <!-- Versão da Feira Fitness: o mesmo app do Treino PPL (os arquivos vêm de treinos/, pelo base),
      com o logo e as cores da academia e os dados numa chave própria, separada do Treino PPL. -->
 <base href="../../treinos/">
+<!-- Segurança: só roda script dos arquivos do próprio app (nada embutido nem de outro site), e só carrega fontes do Google Fonts. Ver "Segurança" no README. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f1115">
 <meta name="description" content="App de treino da Feira Fitness (demonstração).">
@@ -23,15 +26,7 @@
 </head>
 <body>
 <main id="app" class="app"><p class="carregando">Carregando treinos…</p></main>
-<script>
-  window.ACADEMIA = {
-    id: 'feira-fitness',
-    nome: 'Feira Fitness',
-    subtitulo: 'Demonstração',
-    logo: '../academias/feira-fitness/logo.png',
-    card: { fundo: ['#f6676a', '#e3262e', '#5c0b0f'], tinta: '#ffffff', caixa: 'rgba(0, 0, 0, 0.2)', brilho: 'rgba(255, 225, 225, 0.45)' },
-  };
-</script>
+<script src="../academias/feira-fitness/config.js"></script>
 <script src="semelhanca.js"></script>
 <script src="ofensiva.js"></script>
 <script src="avatar.js"></script>

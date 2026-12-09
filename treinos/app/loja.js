@@ -194,11 +194,12 @@ function opcoesEstilo(aoMudar) {
 // ---------- códigos de presente ----------
 
 // Códigos dados pelo dono do app (para quem perdeu a ofensiva testando, por exemplo). Só o hash
-// SHA-256 do código (só letras e números, em maiúsculas) fica aqui, então ler o código-fonte não revela o código. Cada um vale uma vez
-// por aparelho.
+// SHA-256 do código (só letras e números, em maiúsculas) fica aqui, então ler o código-fonte não
+// revela o código. Cada um vale uma vez por aparelho. Os códigos precisam ser longos (gerar_codigo.py
+// faz 12 caracteres): com o hash na mão, um código curto se descobre testando todas as combinações.
+// Sem servidor, quem edita os dados do próprio celular consegue pontos de qualquer jeito; por isso
+// pontos e presentes não valem nada de verdade até haver servidor (ver "Segurança" no README).
 const PRESENTES = {
-  'd14e61b6d0d5691732715975b5f998e58036d02edebfe8b9bbfda51e5c0f944e': { pontos: 200, ofensiva: true },
-  'fb0285f5a81a836114a575652ea441520f4fc43b7d042736f7ea4bac9a3c3f0f': { pontos: 300, ofensiva: true },
 };
 
 async function hashDoCodigo(texto) {

@@ -92,6 +92,11 @@ function abrirDados() {
     onchange: async (e) => {
       const f = e.target.files[0];
       if (!f) return;
+      // Um backup real tem bem menos que isso; um arquivo enorme travaria o app.
+      if (f.size > 5 * 1024 * 1024) {
+        avisar('Arquivo grande demais para ser um backup do app.');
+        return;
+      }
       try {
         pendente = lerBackup(await f.text());
       } catch (erro) {

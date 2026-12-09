@@ -45,9 +45,28 @@ test('cada academia carrega os mesmos scripts do app, na mesma ordem', () => {
   for (const nome of fs.readdirSync(pasta)) {
     const html = fs.readFileSync(path.join(pasta, nome, 'index.html'), 'utf8');
     const deles = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]);
-    assert.deepStrictEqual(deles, scripts, `academias/${nome}/index.html está com scripts diferentes de treinos/index.html`);
+    const doApp = deles.filter((s) => !s.startsWith('../academias/'));
+    assert.deepStrictEqual(doApp, scripts, `academias/${nome}/index.html está com scripts diferentes de treinos/index.html`);
+    assert.ok(!/<script>/.test(html), `academias/${nome}: script embutido no HTML (a CSP bloqueia)`);
     assert.ok(html.includes('<base href="../../treinos/">'), `academias/${nome} sem o base`);
-    const id = (html.match(/id: '([a-z0-9-]+)'/) || [])[1];
+    const config = fs.readFileSync(path.join(pasta, nome, 'config.js'), 'utf8');
+    const id = (config.match(/id: '([a-z0-9-]+)'/) || [])[1];
     assert.ok(id && id !== 'ppl', `academias/${nome}: id inválido`);
+  }
+});
+
+test('as páginas têm a política de segurança (CSP) e nenhum script embutido', () => {
+  for (const arquivo of [path.join(PASTA, 'index.html'), ...fs.readdirSync(path.join(__dirname, '../../academias')).map((n) => path.join(__dirname, '../../academias', n, 'index.html'))]) {
+    const html = fs.readFileSync(arquivo, 'utf8');
+    assert.match(html, /http-equiv="Content-Security-Policy"[^>]*script-src 'self';/, arquivo);
+    assert.ok(!/<script>/.test(html), `${arquivo}: script embutido`);
+  }
+});
+
+test('nenhuma chave, token ou senha no código do app', () => {
+  const arquivos = [...doApp, ...fs.readdirSync(PASTA).filter((f) => f.endsWith('.js'))];
+  for (const f of arquivos) {
+    const codigo = ler(f);
+    assert.ok(!/(sk-[a-z0-9]{10,}|api[_-]?key\s*[:=]\s*['"][^'"]{8,}|password\s*[:=]\s*['"][^'"]+)/i.test(codigo), `${f} parece ter uma chave ou senha`);
   }
 });
