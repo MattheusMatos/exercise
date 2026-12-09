@@ -7,7 +7,7 @@
 // Constantes, o estado em memória e as utilidades usadas em todo o app (h() para montar a tela, datas, avisos).
 'use strict';
 
-// Versão de uma academia (ver academias/): a página dela define window.ACADEMIA antes dos scripts.
+// Versão de uma academia (marca própria, para o futuro): uma página dela definiria window.ACADEMIA antes dos scripts.
 // Cada academia guarda os dados numa chave própria, separada da do Treino PPL, e não instala o
 // service worker (que é do Treino PPL). Sem window.ACADEMIA, o app é o Treino PPL de sempre.
 const ACADEMIA = window.ACADEMIA && /^[a-z0-9-]+$/.test(window.ACADEMIA.id) ? window.ACADEMIA : null;

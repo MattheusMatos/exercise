@@ -51,7 +51,7 @@ const comprou = (tipo, id) => estado.compras.some((c) => c.tipo === `${tipo}:${i
 // ---------- temas ----------
 
 function aplicarTema() {
-  // Na versão de uma academia, as cores são as dela (academias/), sem temas.
+  // Numa versão de academia, as cores seriam as dela, sem temas.
   if (ACADEMIA) return;
   const raiz = document.documentElement;
   const todas = new Set(Object.values(TEMAS).flatMap((t) => Object.keys(t.cores)));

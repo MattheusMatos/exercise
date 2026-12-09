@@ -299,27 +299,18 @@ npm run test:e2e                  # telas, num Chromium com tela de celular
 
 Os testes de tela abrem o app com dados e datas fixos e falham se a página tiver qualquer erro de JavaScript. Eles rodam sozinhos no GitHub a cada push ([`.github/workflows/testes.yml`](../.github/workflows/testes.yml)); se falharem, o relatório fica nos artefatos da execução.
 
-## Versão de academia
-
-[`../academias/`](../academias/) tem uma pasta por academia: o mesmo app, com o logo e as cores dela. A primeira é a Feira Fitness (demonstração): [`academias/feira-fitness/`](../academias/feira-fitness/), publicada em `…/exercise/academias/feira-fitness/`.
-
-- **Não mexe no Treino PPL.** A página da academia usa os arquivos de `treinos/` (pelo `<base>`), mas guarda os dados numa chave própria (`feira-fitness:estado`) e não instala o service worker. O mesmo celular pode ter os dois apps, cada um com os seus dados.
-- **O que muda:** o logo no alto da tela inicial, a cor de destaque (`tema.css`), as cores do card do story (já escolhidas, com o logo no pé) e o nome da academia nas imagens. Ícone e nome para instalar no celular ficam no `manifest.webmanifest` da pasta.
-- **Nova academia:** copie a pasta, troque `id`, `nome`, `logo` e `card` no `window.ACADEMIA` do `index.html`, a cor em `tema.css`, o logo e os ícones. O teste de estrutura confere que a página carrega os mesmos scripts do app.
-- Ainda não tem login nem painel da academia: isso precisa de servidor (próximo passo, se a academia topar).
-
 ## Segurança
 
 **Hoje** o app não tem servidor, login, pagamento nem banco de dados: cada pessoa só tem os próprios dados, no próprio celular. O que já está feito:
 
-- **CSP** (`Content-Security-Policy` no `index.html` e nas páginas das academias): o navegador só roda scripts dos arquivos do app, nunca script embutido ou de outro site; fontes só do Google Fonts. A configuração de cada academia fica num `config.js`, não dentro do HTML.
+- **CSP** (`Content-Security-Policy` no `index.html`): o navegador só roda scripts dos arquivos do app, nunca script embutido ou de outro site; fontes só do Google Fonts.
 - **Texto do usuário é sempre texto**: `h()` (em `app/nucleo.js`) monta a tela com nós de texto; o único `innerHTML` é para ícones fixos do próprio app. Nome, títulos e um backup importado passam pela validação de `estado.js`; arquivo de backup acima de 5 MB é recusado.
 - **Nenhuma chave, token ou senha** no código; um teste confere (`testes/unidade/estrutura.test.js`).
 - **Códigos de presente** guardam só o hash e precisam ser longos: `python3 treinos/gerar_codigo.py 300 --ofensiva` gera um código de 12 caracteres e a linha para colar em `PRESENTES`. Os dois códigos curtos usados nos testes foram retirados.
 
 **Limite conhecido:** pontos, ofensiva e compras ficam no aparelho, então quem edita os dados do navegador consegue se dar pontos. Hoje isso só afeta a própria pessoa. **Nada que valha dinheiro ou prêmio real pode depender desses dados** até existir servidor.
 
-### Checklist para quando houver servidor (contas, assinatura, painel das academias)
+### Checklist para quando houver servidor (contas, assinatura, painel de academias)
 
 1. **Admin:** nenhuma rota de administração aberta; acesso só com papel de administrador conferido no servidor.
 2. **IDs na URL:** cada pedido confere no servidor se o dado é da pessoa logada (no Supabase, RLS ligado em todas as tabelas desde o primeiro dia).
@@ -336,7 +327,7 @@ Os testes de tela abrem o app com dados e datas fixos e falham se a página tive
 13. **Segredos no GitHub:** chaves em variáveis do servidor, nunca no repositório; ativar a verificação de segredos do GitHub.
 14. **Banco de dados:** sem acesso direto do app ao banco além do que as regras (RLS) permitem; backups automáticos.
 
-Pontos e prêmios reais das academias só depois dos itens 2, 7 e 8. Antes de abrir para o público, repetir estes testes, de preferência com alguém de fora.
+Pontos que valham algo de verdade (prêmios, descontos, premium) só depois dos itens 2, 7 e 8. Antes de abrir para o público, repetir estes testes, de preferência com alguém de fora.
 
 ## Publicar como site (GitHub Pages)
 
